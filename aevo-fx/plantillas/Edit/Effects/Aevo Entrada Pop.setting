@@ -1,0 +1,169 @@
+{
+	Tools = ordered() {
+		AevoEntradaPop = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "PopIn",
+					Name = "Entrada (frames)",
+					Default = 14,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "PopOut",
+					Name = "Salida (frames)",
+					Default = 10,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "PopBounce",
+					Name = "Rebote",
+					Default = 0.6,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "PopSquash",
+					Name = "Estirar y aplastar",
+					Default = 0.5,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "PopSpin",
+					Name = "Giro de entrada (grados)",
+					Default = 12,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "Center",
+					Name = "Posición",
+					DefaultX = 0.5,
+					DefaultY = 0.5,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "PopXf",
+					Source = "MotionBlur",
+					Name = "Desenfoque de movimiento",
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "PopXf",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PopXf = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Size = Input {
+							Value = 1,
+							Expression = "PopS",
+						},
+						Aspect = Input {
+							Value = 1,
+							Expression = "math.min(math.max(1 + PopSquash * 1.2 * (PopXf:GetValue(\"PopS\", time + 0.5) - PopXf:GetValue(\"PopS\", time - 0.5)), 0.6), 1.6)",
+						},
+						Angle = Input {
+							Value = 0,
+							Expression = ":local t = time - comp.RenderStart; if PopIn <= 0 or t >= PopIn then return 0 end; local u = math.max(t, 0) / PopIn; return PopSpin * math.exp(-5 * u) * math.cos(4.71238898 * u)",
+						},
+						MotionBlur = Input {
+							Value = 1,
+						},
+						Quality = Input {
+							Value = 6,
+						},
+						PopIn = Input {
+							Value = 14,
+						},
+						PopOut = Input {
+							Value = 10,
+						},
+						PopBounce = Input {
+							Value = 0.6,
+						},
+						PopSquash = Input {
+							Value = 0.5,
+						},
+						PopSpin = Input {
+							Value = 12,
+						},
+						PopS = Input {
+							Value = 1,
+							Expression = ":local t = time - comp.RenderStart; local s = 1; if PopIn > 0 and t < PopIn then local u = math.max(t, 0) / PopIn; local k = 8 - 5 * PopBounce; s = 1 - math.exp(-k * u) * math.cos(7.853981634 * u) end; local e = comp.RenderEnd - time; if PopOut > 0 and e < PopOut then local w = 1 - math.max(e, 0) / PopOut; s = s * (1 + (0.05 + 0.15 * PopBounce) * math.sin(3.141592654 * w)) * (1 - w * w * w) end; return s",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+					UserControls = ordered() {
+						PopIn = {
+							LINKS_Name = "Entrada (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 14,
+							INP_MinScale = 0,
+							INP_MaxScale = 60,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 1000,
+						},
+						PopOut = {
+							LINKS_Name = "Salida (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 10,
+							INP_MinScale = 0,
+							INP_MaxScale = 60,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 1000,
+						},
+						PopBounce = {
+							LINKS_Name = "Rebote",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0.6,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						PopSquash = {
+							LINKS_Name = "Estirar y aplastar",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0.5,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						PopSpin = {
+							LINKS_Name = "Giro de entrada (grados)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 12,
+							INP_MinScale = -90,
+							INP_MaxScale = 90,
+							ICS_ControlPage = "Controls",
+						},
+						PopS = {
+							LINKS_Name = "Escala (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoEntradaPop",
+}

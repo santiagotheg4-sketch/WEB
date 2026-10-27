@@ -1,0 +1,195 @@
+{
+	Tools = ordered() {
+		AevoZoomGolpe = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "PunchStrength",
+					Name = "Fuerza del zoom",
+					Default = 0.12,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "PunchAttack",
+					Name = "Subida (frames)",
+					Default = 2,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "PunchDecay",
+					Name = "Bajada (frames)",
+					Default = 10,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "PunchEvery",
+					Name = "Repetir cada (frames, 0 = una vez)",
+					Default = 0,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "PunchOffset",
+					Name = "Empieza en el frame",
+					Default = 0,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "PunchFlash",
+					Name = "Destello en el golpe",
+					Default = 0,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "PunchXf",
+					Source = "MotionBlur",
+					Name = "Desenfoque de movimiento",
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "PunchGlow",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PunchXf = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Size = Input {
+							Value = 1,
+							Expression = "1 + PunchStrength * PunchEnv",
+						},
+						Edges = Input {
+							Value = 3,
+						},
+						MotionBlur = Input {
+							Value = 1,
+						},
+						Quality = Input {
+							Value = 8,
+						},
+						PunchStrength = Input {
+							Value = 0.12,
+						},
+						PunchAttack = Input {
+							Value = 2,
+						},
+						PunchDecay = Input {
+							Value = 10,
+						},
+						PunchEvery = Input {
+							Value = 0,
+						},
+						PunchOffset = Input {
+							Value = 0,
+						},
+						PunchFlash = Input {
+							Value = 0,
+						},
+						PunchEnv = Input {
+							Value = 0,
+							Expression = ":local t = time - comp.RenderStart - PunchOffset; if t < 0 then return 0 end; if PunchEvery > 0 then t = t % PunchEvery end; if t < PunchAttack then local u = t / PunchAttack; return 1 - (1 - u) ^ 3 end; local u = (t - PunchAttack) / math.max(PunchDecay, 0.001); if u >= 1 then return 0 end; return (1 - u) ^ 2",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+					UserControls = ordered() {
+						PunchStrength = {
+							LINKS_Name = "Fuerza del zoom",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0.12,
+							INP_MinScale = -0.3,
+							INP_MaxScale = 0.5,
+							ICS_ControlPage = "Controls",
+						},
+						PunchAttack = {
+							LINKS_Name = "Subida (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 2,
+							INP_MinScale = 0,
+							INP_MaxScale = 12,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 100,
+						},
+						PunchDecay = {
+							LINKS_Name = "Bajada (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 10,
+							INP_MinScale = 1,
+							INP_MaxScale = 48,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0.1,
+							INP_MaxAllowed = 500,
+						},
+						PunchEvery = {
+							LINKS_Name = "Repetir cada (frames, 0 = una vez)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 96,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 10000,
+						},
+						PunchOffset = {
+							LINKS_Name = "Empieza en el frame",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 120,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 100000,
+						},
+						PunchFlash = {
+							LINKS_Name = "Destello en el golpe",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 5,
+						},
+						PunchEnv = {
+							LINKS_Name = "Golpe (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+				PunchGlow = BrightnessContrast {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "PunchXf",
+							Source = "Output",
+						},
+						Gain = Input {
+							Value = 1,
+							Expression = "1 + PunchXf.PunchFlash * PunchXf.PunchEnv",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoZoomGolpe",
+}

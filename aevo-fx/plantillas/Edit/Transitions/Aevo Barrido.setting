@@ -1,0 +1,165 @@
+{
+	Tools = ordered() {
+		AevoTransBarrido = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "TWhipA",
+					Source = "Input",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "TWhipB",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "TWhipMerge",
+					Source = "TWDir",
+					Name = "Dirección",
+					Default = 0,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "TWhipMerge",
+					Source = "TWBlur",
+					Name = "Desenfoque",
+					Default = 0.25,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "TWhipBlur",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				TWhipA = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = ":local d = TWhipMerge.TWDir; local e = TWhipMerge.TWE; if d == 0 then return Point(0.5 - e, 0.5) elseif d == 1 then return Point(0.5 + e, 0.5) elseif d == 2 then return Point(0.5, 0.5 + e) end; return Point(0.5, 0.5 - e)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+				TWhipB = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Center = Input {
+							Value = { 1.5, 0.5 },
+							Expression = ":local d = TWhipMerge.TWDir; local e = TWhipMerge.TWE; if d == 0 then return Point(1.5 - e, 0.5) elseif d == 1 then return Point(-0.5 + e, 0.5) elseif d == 2 then return Point(0.5, -0.5 + e) end; return Point(0.5, 1.5 - e)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 70 } },
+				},
+				TWhipMerge = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "TWhipA",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TWhipB",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+						TWDir = Input {
+							Value = 0,
+						},
+						TWBlur = Input {
+							Value = 0.25,
+						},
+						TWP = Input {
+							Value = 0,
+							Expression = "math.min(math.max((time - comp.RenderStart) / math.max(comp.RenderEnd - comp.RenderStart, 1), 0), 1)",
+						},
+						TWE = Input {
+							Value = 0,
+							Expression = ":local p = TWP; if p < 0.5 then return 0.5 * (2 * p) ^ 4 end; return 1 - 0.5 * (2 - 2 * p) ^ 4",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 35 } },
+					UserControls = ordered() {
+						TWDir = {
+							[1] = {
+								CCS_AddString = "Hacia la izquierda",
+							},
+							[2] = {
+								CCS_AddString = "Hacia la derecha",
+							},
+							[3] = {
+								CCS_AddString = "Hacia arriba",
+							},
+							[4] = {
+								CCS_AddString = "Hacia abajo",
+							},
+							LINKS_Name = "Dirección",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "ComboControl",
+							INP_Integer = true,
+							INP_Default = 0,
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 3,
+							CC_LabelPosition = "Horizontal",
+							ICS_ControlPage = "Controls",
+						},
+						TWBlur = {
+							LINKS_Name = "Desenfoque",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0.25,
+							INP_MinScale = 0,
+							INP_MaxScale = 0.6,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 2,
+						},
+						TWP = {
+							LINKS_Name = "Progreso (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						TWE = {
+							LINKS_Name = "Recorrido (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+				TWhipBlur = DirectionalBlur {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "TWhipMerge",
+							Source = "Output",
+						},
+						Type = Input {
+							Value = 2,
+						},
+						Length = Input {
+							Value = 0,
+							Expression = "TWhipMerge.TWBlur * math.sin(TWhipMerge.TWP * math.pi) ^ 2",
+						},
+						Angle = Input {
+							Value = 0,
+							Expression = "iif(TWhipMerge.TWDir < 2, 0, 90)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 35 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoTransBarrido",
+}

@@ -1,0 +1,629 @@
+{
+	Tools = ordered() {
+		AevoLowerThird = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "StyledText",
+					Name = "Nombre",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "Font",
+					Name = "Fuente del nombre",
+					ControlGroup = 2,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "Style",
+					Name = "Estilo del nombre",
+					ControlGroup = 2,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "Size",
+					Name = "Tamaño del nombre",
+					Default = 0.055,
+					MinScale = 0,
+					MaxScale = 0.2,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "Red1Clone",
+					Name = "Color del nombre",
+					ControlGroup = 10,
+					Default = 1,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "Green1Clone",
+					ControlGroup = 10,
+					Default = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "LTName",
+					Source = "Blue1Clone",
+					ControlGroup = 10,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "LTRole",
+					Source = "StyledText",
+					Name = "Rol / descripción",
+				},
+				Input9 = InstanceInput {
+					SourceOp = "LTRole",
+					Source = "Font",
+					Name = "Fuente del rol",
+					ControlGroup = 3,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "LTRole",
+					Source = "Style",
+					Name = "Estilo del rol",
+					ControlGroup = 3,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "LTRole",
+					Source = "Size",
+					Name = "Tamaño del rol",
+					Default = 0.03,
+					MinScale = 0,
+					MaxScale = 0.15,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "LTColor",
+					Source = "TopLeftRed",
+					Name = "Color de la línea",
+					ControlGroup = 11,
+					Default = 1,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "LTColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 11,
+					Default = 0.78,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "LTColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 11,
+					Default = 0.25,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "LTLine",
+					Source = "NumberIn2",
+					Name = "Largo de la línea",
+					Default = 0.24,
+					MinScale = 0,
+					MaxScale = 0.8,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "LTLine",
+					Source = "NumberIn3",
+					Name = "Grosor de la línea (px)",
+					Default = 4,
+					MinScale = 1,
+					MaxScale = 20,
+					MinAllowed = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "LTPlace",
+					Source = "Center",
+					Name = "Posición",
+					DefaultX = 0.5,
+					DefaultY = 0.5,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "LTPlace",
+					Source = "Size",
+					Name = "Tamaño general",
+					Default = 1,
+					MinScale = 0.3,
+					MaxScale = 2,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "LTPlace",
+					Source = "LTIn",
+					Name = "Entrada (frames)",
+					Default = 24,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "LTPlace",
+					Source = "LTOut",
+					Name = "Salida (frames)",
+					Default = 16,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "LTPlace",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				LTName = TextPlus {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						Center = Input {
+							Value = { 0.1, 0.20400000000000001 },
+						},
+						StyledText = Input {
+							Value = "SANTIAGO",
+						},
+						Font = Input {
+							Value = "Open Sans",
+						},
+						Style = Input {
+							Value = "Bold",
+						},
+						Size = Input {
+							Value = 0.055,
+						},
+						VerticalJustificationNew = Input {
+							Value = 3,
+						},
+						HorizontalJustificationNew = Input {
+							Value = 3,
+						},
+						HorizontalLeftCenterRight = Input {
+							Value = -1,
+						},
+						VerticalTopCenterBottom = Input {
+							Value = -1,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+				LTRole = TextPlus {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						Center = Input {
+							Value = { 0.1, 0.176 },
+						},
+						StyledText = Input {
+							Value = "Director creativo · Aevo Spect",
+						},
+						Font = Input {
+							Value = "Open Sans",
+						},
+						Style = Input {
+							Value = "Regular",
+						},
+						Size = Input {
+							Value = 0.03,
+						},
+						VerticalJustificationNew = Input {
+							Value = 3,
+						},
+						HorizontalJustificationNew = Input {
+							Value = 3,
+						},
+						HorizontalLeftCenterRight = Input {
+							Value = -1,
+						},
+						VerticalTopCenterBottom = Input {
+							Value = 1,
+						},
+						Red1 = Input {
+							Value = 0.85,
+						},
+						Green1 = Input {
+							Value = 0.85,
+						},
+						Blue1 = Input {
+							Value = 0.85,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 140 } },
+				},
+				LTNameXf = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "LTName",
+							Source = "Output",
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5, 0.5 - 2.2 * LTName.Size * (1 - LTPlace.LTPN))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+				},
+				LTRoleXf = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "LTRole",
+							Source = "Output",
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5, 0.5 + 2.2 * LTRole.Size * (1 - LTPlace.LTPR))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 140 } },
+				},
+				LTNameCut = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Línea de corte",
+						},
+						ShowNumber2 = Input {
+							Value = 0,
+						},
+						ShowNumber3 = Input {
+							Value = 0,
+						},
+						ShowNumber4 = Input {
+							Value = 0,
+						},
+						ShowNumber5 = Input {
+							Value = 0,
+						},
+						ShowNumber6 = Input {
+							Value = 0,
+						},
+						ShowNumber7 = Input {
+							Value = 0,
+						},
+						ShowNumber8 = Input {
+							Value = 0,
+						},
+						Image1 = Input {
+							SourceOp = "LTNameXf",
+							Source = "Output",
+						},
+						NumberIn1 = Input {
+							Value = 0.19,
+							Expression = "0.19 + LTLine.NumberIn3 / 1080 * 0.6",
+						},
+						Intermediate1 = Input {
+							Value = "clamp((y - n1) * h)",
+						},
+						RedExpression = Input {
+							Value = "r1 * i1",
+						},
+						GreenExpression = Input {
+							Value = "g1 * i1",
+						},
+						BlueExpression = Input {
+							Value = "b1 * i1",
+						},
+						AlphaExpression = Input {
+							Value = "a1 * i1",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+				},
+				LTRoleCut = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Línea de corte",
+						},
+						ShowNumber2 = Input {
+							Value = 0,
+						},
+						ShowNumber3 = Input {
+							Value = 0,
+						},
+						ShowNumber4 = Input {
+							Value = 0,
+						},
+						ShowNumber5 = Input {
+							Value = 0,
+						},
+						ShowNumber6 = Input {
+							Value = 0,
+						},
+						ShowNumber7 = Input {
+							Value = 0,
+						},
+						ShowNumber8 = Input {
+							Value = 0,
+						},
+						Image1 = Input {
+							SourceOp = "LTRoleXf",
+							Source = "Output",
+						},
+						NumberIn1 = Input {
+							Value = 0.19,
+							Expression = "0.19 - LTLine.NumberIn3 / 1080 * 0.6",
+						},
+						Intermediate1 = Input {
+							Value = "clamp((n1 - y) * h)",
+						},
+						RedExpression = Input {
+							Value = "r1 * i1",
+						},
+						GreenExpression = Input {
+							Value = "g1 * i1",
+						},
+						BlueExpression = Input {
+							Value = "b1 * i1",
+						},
+						AlphaExpression = Input {
+							Value = "a1 * i1",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 140 } },
+				},
+				LTBg = Background {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						TopLeftRed = Input {
+							Value = 0,
+						},
+						TopLeftGreen = Input {
+							Value = 0,
+						},
+						TopLeftBlue = Input {
+							Value = 0,
+						},
+						TopLeftAlpha = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 70 } },
+				},
+				LTColor = Background {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						TopLeftRed = Input {
+							Value = 1,
+						},
+						TopLeftGreen = Input {
+							Value = 0.78,
+						},
+						TopLeftBlue = Input {
+							Value = 0.25,
+						},
+						TopLeftAlpha = Input {
+							Value = 1,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 105 } },
+				},
+				LTLine = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Inicio",
+						},
+						NameforNumber2 = Input {
+							Value = "Largo",
+						},
+						NameforNumber3 = Input {
+							Value = "Grosor (px)",
+						},
+						NameforNumber4 = Input {
+							Value = "Crecimiento (automático)",
+						},
+						NameforNumber5 = Input {
+							Value = "Altura",
+						},
+						ShowNumber6 = Input {
+							Value = 0,
+						},
+						ShowNumber7 = Input {
+							Value = 0,
+						},
+						ShowNumber8 = Input {
+							Value = 0,
+						},
+						Image1 = Input {
+							SourceOp = "LTBg",
+							Source = "Output",
+						},
+						Image2 = Input {
+							SourceOp = "LTColor",
+							Source = "Output",
+						},
+						NumberIn1 = Input {
+							Value = 0.1,
+						},
+						NumberIn2 = Input {
+							Value = 0.24,
+						},
+						NumberIn3 = Input {
+							Value = 4,
+						},
+						NumberIn5 = Input {
+							Value = 0.19,
+						},
+						NumberIn4 = Input {
+							Value = 0,
+							Expression = "LTPlace.LTPB",
+						},
+						Intermediate1 = Input {
+							Value = "clamp((x - n1) * w + 0.5) * clamp((n1 + n2 * n4 - x) * w + 0.5)",
+						},
+						Intermediate2 = Input {
+							Value = "clamp(n3 / 2 - abs(y - n5) * h + 0.5)",
+						},
+						Intermediate3 = Input {
+							Value = "i1 * i2 * (n4 > 0)",
+						},
+						RedExpression = Input {
+							Value = "r2 * i3",
+						},
+						GreenExpression = Input {
+							Value = "g2 * i3",
+						},
+						BlueExpression = Input {
+							Value = "b2 * i3",
+						},
+						AlphaExpression = Input {
+							Value = "i3",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 70 } },
+				},
+				LTM1 = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "LTLine",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "LTNameCut",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 70 } },
+				},
+				LTM2 = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "LTM1",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "LTRoleCut",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 70 } },
+				},
+				LTPlace = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "LTM2",
+							Source = "Output",
+						},
+						LTIn = Input {
+							Value = 24,
+						},
+						LTOut = Input {
+							Value = 16,
+						},
+						LTPB = Input {
+							Value = 0,
+							Expression = ":local t = time - comp.RenderStart; local e = comp.RenderEnd - time; local a = 1; if LTIn > 0 then a = math.min(math.max((t - 0 * LTIn) / (0.45 * LTIn), 0), 1) end; local b = 1; if LTOut > 0 then b = math.min(math.max((e - 0 * LTOut) / (0.35 * LTOut), 0), 1) end; a = 1 - (1 - a) ^ 4; b = 1 - (1 - b) ^ 4; return math.min(a, b)",
+						},
+						LTPN = Input {
+							Value = 0,
+							Expression = ":local t = time - comp.RenderStart; local e = comp.RenderEnd - time; local a = 1; if LTIn > 0 then a = math.min(math.max((t - 0.25 * LTIn) / (0.6 * LTIn), 0), 1) end; local b = 1; if LTOut > 0 then b = math.min(math.max((e - 0.4 * LTOut) / (0.55 * LTOut), 0), 1) end; a = 1 - (1 - a) ^ 4; b = 1 - (1 - b) ^ 4; return math.min(a, b)",
+						},
+						LTPR = Input {
+							Value = 0,
+							Expression = ":local t = time - comp.RenderStart; local e = comp.RenderEnd - time; local a = 1; if LTIn > 0 then a = math.min(math.max((t - 0.4 * LTIn) / (0.6 * LTIn), 0), 1) end; local b = 1; if LTOut > 0 then b = math.min(math.max((e - 0.3 * LTOut) / (0.6 * LTOut), 0), 1) end; a = 1 - (1 - a) ^ 4; b = 1 - (1 - b) ^ 4; return math.min(a, b)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 660, 70 } },
+					UserControls = ordered() {
+						LTIn = {
+							LINKS_Name = "Entrada (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 24,
+							INP_MinScale = 0,
+							INP_MaxScale = 96,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 10000,
+						},
+						LTOut = {
+							LINKS_Name = "Salida (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 16,
+							INP_MinScale = 0,
+							INP_MaxScale = 96,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 10000,
+						},
+						LTPB = {
+							LINKS_Name = "Línea (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						LTPN = {
+							LINKS_Name = "Nombre (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						LTPR = {
+							LINKS_Name = "Rol (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoLowerThird",
+}

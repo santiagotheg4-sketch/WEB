@@ -1,0 +1,202 @@
+{
+	Tools = ordered() {
+		AevoVHS = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "Image1",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "NumberIn1",
+					Name = "Intensidad",
+					Default = 0.7,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "NumberIn2",
+					Name = "Líneas de escaneo",
+					Default = 270,
+					MinScale = 50,
+					MaxScale = 1080,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "NumberIn3",
+					Name = "Corrimiento de color (px)",
+					Default = 4,
+					MinScale = 0,
+					MaxScale = 20,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "NumberIn4",
+					Name = "Temblor (px)",
+					Default = 3,
+					MinScale = 0,
+					MaxScale = 20,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "NumberIn5",
+					Name = "Ruido",
+					Default = 0.08,
+					MinScale = 0,
+					MaxScale = 0.4,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "VhsCT",
+					Source = "NumberIn6",
+					Name = "Banda de tracking",
+					Default = 0.6,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "VhsColor",
+					Source = "Blend",
+					Name = "Mezcla",
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "VhsColor",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				VhsCT = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Intensidad",
+						},
+						NameforNumber2 = Input {
+							Value = "Líneas de escaneo",
+						},
+						NameforNumber3 = Input {
+							Value = "Corrimiento de color (px)",
+						},
+						NameforNumber4 = Input {
+							Value = "Temblor (px)",
+						},
+						NameforNumber5 = Input {
+							Value = "Ruido",
+						},
+						NameforNumber6 = Input {
+							Value = "Banda de tracking",
+						},
+						NameforNumber7 = Input {
+							Value = "Tiempo (automático)",
+						},
+						ShowNumber8 = Input {
+							Value = 0,
+						},
+						NumberIn1 = Input {
+							Value = 0.7,
+						},
+						NumberIn2 = Input {
+							Value = 270,
+						},
+						NumberIn3 = Input {
+							Value = 4,
+						},
+						NumberIn4 = Input {
+							Value = 3,
+						},
+						NumberIn5 = Input {
+							Value = 0.08,
+						},
+						NumberIn6 = Input {
+							Value = 0.6,
+						},
+						NumberIn7 = Input {
+							Value = 0,
+							Expression = "time",
+						},
+						Setup1 = Input {
+							Value = "1.1 - ((n7 * 0.004) % 1.25)",
+						},
+						Intermediate1 = Input {
+							Value = "floor(y * h / 2)",
+						},
+						Intermediate2 = Input {
+							Value = "rands(-1, 1, i1 * 17 + n7 * 7919) * n4 / w * n1",
+						},
+						Intermediate3 = Input {
+							Value = "max(0, 1 - abs(y - s1) / 0.035) * n6 * n1",
+						},
+						Intermediate4 = Input {
+							Value = "x + i2 + i3 * rands(-1, 1, i1 * 5 + n7 * 131) * 0.02",
+						},
+						Intermediate5 = Input {
+							Value = "n3 / w * n1 * (1 + i3 * 3)",
+						},
+						Intermediate6 = Input {
+							Value = "1 - n1 * 0.35 * (0.5 + 0.5 * cos(y * n2 * 360))",
+						},
+						Intermediate7 = Input {
+							Value = "(((sin(x * w * 12.9898 + y * h * 78.233 + n7 * 37.719) * 43758.5453) % 1) * 2 - 1) * n5 * n1 + i3 * 0.12",
+						},
+						RedExpression = Input {
+							Value = "getr1d(i4 + i5, y) * i6 + i7",
+						},
+						GreenExpression = Input {
+							Value = "getg1d(i4, y) * i6 + i7",
+						},
+						BlueExpression = Input {
+							Value = "getb1d(i4 - i5, y) * i6 + i7",
+						},
+						AlphaExpression = Input {
+							Value = "geta1d(i4, y)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+				VhsBlur = Blur {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "VhsCT",
+							Source = "Output",
+						},
+						LockXY = Input {
+							Value = 0,
+						},
+						XBlurSize = Input {
+							Value = 1,
+							Expression = "1.5 * VhsCT.NumberIn1",
+						},
+						YBlurSize = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+				},
+				VhsColor = BrightnessContrast {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "VhsBlur",
+							Source = "Output",
+						},
+						Saturation = Input {
+							Value = 1,
+							Expression = "1 - 0.25 * VhsCT.NumberIn1",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoVHS",
+}

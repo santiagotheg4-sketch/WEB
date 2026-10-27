@@ -1,0 +1,127 @@
+{
+	Tools = ordered() {
+		AevoLenteCromatica = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "LensCT",
+					Source = "Image1",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "LensCT",
+					Source = "NumberIn1",
+					Name = "Aberración cromática",
+					Default = 0.006,
+					MinScale = 0,
+					MaxScale = 0.04,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "LensCT",
+					Source = "NumberIn2",
+					Name = "Viñeta",
+					Default = 0.3,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "LensCT",
+					Source = "PointIn1",
+					Name = "Centro de la lente",
+					DefaultX = 0.5,
+					DefaultY = 0.5,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "LensCT",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				LensCT = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Aberración",
+						},
+						NameforNumber2 = Input {
+							Value = "Viñeta",
+						},
+						ShowNumber3 = Input {
+							Value = 0,
+						},
+						ShowNumber4 = Input {
+							Value = 0,
+						},
+						ShowNumber5 = Input {
+							Value = 0,
+						},
+						ShowNumber6 = Input {
+							Value = 0,
+						},
+						ShowNumber7 = Input {
+							Value = 0,
+						},
+						ShowNumber8 = Input {
+							Value = 0,
+						},
+						PointControls = Input {
+							Value = 1,
+						},
+						NameforPoint1 = Input {
+							Value = "Centro",
+						},
+						ShowPoint2 = Input {
+							Value = 0,
+						},
+						ShowPoint3 = Input {
+							Value = 0,
+						},
+						ShowPoint4 = Input {
+							Value = 0,
+						},
+						NumberIn1 = Input {
+							Value = 0.006,
+						},
+						NumberIn2 = Input {
+							Value = 0.3,
+						},
+						PointIn1 = Input {
+							Value = { 0.5, 0.5 },
+						},
+						Intermediate1 = Input {
+							Value = "x - p1x",
+						},
+						Intermediate2 = Input {
+							Value = "y - p1y",
+						},
+						Intermediate3 = Input {
+							Value = "(i1 * w / h) * (i1 * w / h) + i2 * i2",
+						},
+						Intermediate4 = Input {
+							Value = "1 - n2 * min(1, i3 / 1.03) ^ 1.5",
+						},
+						RedExpression = Input {
+							Value = "getr1d(p1x + i1 * (1 - n1), p1y + i2 * (1 - n1)) * i4",
+						},
+						GreenExpression = Input {
+							Value = "g1 * i4",
+						},
+						BlueExpression = Input {
+							Value = "getb1d(p1x + i1 * (1 + n1), p1y + i2 * (1 + n1)) * i4",
+						},
+						AlphaExpression = Input {
+							Value = "a1",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoLenteCromatica",
+}

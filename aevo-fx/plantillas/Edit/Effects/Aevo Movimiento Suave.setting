@@ -1,0 +1,182 @@
+{
+	Tools = ordered() {
+		AevoMovimientoSuave = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "KbStart",
+					Name = "Zoom al empezar",
+					Default = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "KbEnd",
+					Name = "Zoom al terminar",
+					Default = 1.12,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "KbPanX",
+					Name = "Paneo horizontal",
+					Default = 0,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "KbPanY",
+					Name = "Paneo vertical",
+					Default = 0,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "KbRot",
+					Name = "Giro (grados)",
+					Default = 0,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "KbXf",
+					Source = "KbCurve",
+					Name = "Curva",
+					Default = 0,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "KbXf",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				KbXf = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Size = Input {
+							Value = 1,
+							Expression = "KbStart * (KbEnd / math.max(KbStart, 0.001)) ^ KbP",
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5 + KbPanX * KbP, 0.5 + KbPanY * KbP)",
+						},
+						Angle = Input {
+							Value = 0,
+							Expression = "KbRot * KbP",
+						},
+						Edges = Input {
+							Value = 3,
+						},
+						KbStart = Input {
+							Value = 1,
+						},
+						KbEnd = Input {
+							Value = 1.12,
+						},
+						KbPanX = Input {
+							Value = 0,
+						},
+						KbPanY = Input {
+							Value = 0,
+						},
+						KbRot = Input {
+							Value = 0,
+						},
+						KbCurve = Input {
+							Value = 0,
+						},
+						KbP = Input {
+							Value = 0,
+							Expression = ":local p = math.min(math.max((time - comp.RenderStart) / math.max(comp.RenderEnd - comp.RenderStart, 1), 0), 1); if KbCurve == 1 then return p elseif KbCurve == 2 then return 1 - (1 - p) ^ 3 end; return p * p * (3 - 2 * p)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+					UserControls = ordered() {
+						KbStart = {
+							LINKS_Name = "Zoom al empezar",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 1,
+							INP_MinScale = 1,
+							INP_MaxScale = 1.5,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0.05,
+							INP_MaxAllowed = 10,
+						},
+						KbEnd = {
+							LINKS_Name = "Zoom al terminar",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 1.12,
+							INP_MinScale = 1,
+							INP_MaxScale = 1.5,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0.05,
+							INP_MaxAllowed = 10,
+						},
+						KbPanX = {
+							LINKS_Name = "Paneo horizontal",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = -0.1,
+							INP_MaxScale = 0.1,
+							ICS_ControlPage = "Controls",
+						},
+						KbPanY = {
+							LINKS_Name = "Paneo vertical",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = -0.1,
+							INP_MaxScale = 0.1,
+							ICS_ControlPage = "Controls",
+						},
+						KbRot = {
+							LINKS_Name = "Giro (grados)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = -5,
+							INP_MaxScale = 5,
+							ICS_ControlPage = "Controls",
+						},
+						KbCurve = {
+							[1] = {
+								CCS_AddString = "Suave (entra y sale despacio)",
+							},
+							[2] = {
+								CCS_AddString = "Constante",
+							},
+							[3] = {
+								CCS_AddString = "Frena al final",
+							},
+							LINKS_Name = "Curva",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "ComboControl",
+							INP_Integer = true,
+							INP_Default = 0,
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 2,
+							CC_LabelPosition = "Horizontal",
+							ICS_ControlPage = "Controls",
+						},
+						KbP = {
+							LINKS_Name = "Progreso (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoMovimientoSuave",
+}

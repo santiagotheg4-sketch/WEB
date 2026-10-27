@@ -1,0 +1,250 @@
+{
+	Tools = ordered() {
+		AevoBrilloNeon = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "NeonIn",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "NeonKey",
+					Source = "Low",
+					Name = "Umbral (qué brilla)",
+					Default = 0.55,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "NeonBlurB",
+					Source = "XBlurSize",
+					Name = "Tamaño del brillo",
+					Default = 40,
+					MinScale = 0,
+					MaxScale = 200,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "NeonTint",
+					Source = "NeonGain",
+					Name = "Intensidad",
+					Default = 1.3,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "NeonTint",
+					Source = "NeonColorRed",
+					Name = "Color del neón",
+					ControlGroup = 1,
+					Default = 0.15,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "NeonTint",
+					Source = "NeonColorGreen",
+					ControlGroup = 1,
+					Default = 0.75,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "NeonTint",
+					Source = "NeonColorBlue",
+					ControlGroup = 1,
+					Default = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "NeonTint",
+					Source = "NeonMix",
+					Name = "Teñir con el color",
+					Default = 0.7,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "NeonAddB",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				NeonIn = PipeRouter {
+					CtrlWZoom = false,
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+				},
+				NeonKey = BrightnessContrast {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "NeonIn",
+							Source = "Output",
+						},
+						Low = Input {
+							Value = 0.55,
+						},
+						ClipBlack = Input {
+							Value = 1,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 35 } },
+				},
+				NeonTint = ColorGain {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "NeonKey",
+							Source = "Output",
+						},
+						GainRed = Input {
+							Value = 1,
+							Expression = "(1 - NeonMix + NeonMix * NeonColorRed) * NeonGain",
+						},
+						GainGreen = Input {
+							Value = 1,
+							Expression = "(1 - NeonMix + NeonMix * NeonColorGreen) * NeonGain",
+						},
+						GainBlue = Input {
+							Value = 1,
+							Expression = "(1 - NeonMix + NeonMix * NeonColorBlue) * NeonGain",
+						},
+						NeonColorRed = Input {
+							Value = 0.15,
+						},
+						NeonColorGreen = Input {
+							Value = 0.75,
+						},
+						NeonColorBlue = Input {
+							Value = 1,
+						},
+						NeonMix = Input {
+							Value = 0.7,
+						},
+						NeonGain = Input {
+							Value = 1.3,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 35 } },
+					UserControls = ordered() {
+						NeonColorRed = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "ColorControl",
+							IC_ControlGroup = 1,
+							IC_ControlID = 0,
+							INP_Default = 0.15,
+							CLRC_ColorSpace = 0,
+							ICS_ControlPage = "Controls",
+							LINKS_Name = "Color del neón",
+						},
+						NeonColorGreen = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "ColorControl",
+							IC_ControlGroup = 1,
+							IC_ControlID = 1,
+							INP_Default = 0.75,
+							CLRC_ColorSpace = 0,
+							ICS_ControlPage = "Controls",
+						},
+						NeonColorBlue = {
+							LINKID_DataType = "Number",
+							INPID_InputControl = "ColorControl",
+							IC_ControlGroup = 1,
+							IC_ControlID = 2,
+							INP_Default = 1,
+							CLRC_ColorSpace = 0,
+							ICS_ControlPage = "Controls",
+						},
+						NeonMix = {
+							LINKS_Name = "Teñir con el color",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0.7,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						NeonGain = {
+							LINKS_Name = "Intensidad",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 1.3,
+							INP_MinScale = 0,
+							INP_MaxScale = 4,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 20,
+						},
+					},
+				},
+				NeonBlurA = Blur {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "NeonTint",
+							Source = "Output",
+						},
+						Filter = Input {
+							Value = FuID { "Fast Gaussian" },
+						},
+						XBlurSize = Input {
+							Value = 8,
+							Expression = "NeonBlurB.XBlurSize * 0.2",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 70 } },
+				},
+				NeonBlurB = Blur {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "NeonTint",
+							Source = "Output",
+						},
+						Filter = Input {
+							Value = FuID { "Fast Gaussian" },
+						},
+						XBlurSize = Input {
+							Value = 40,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 105 } },
+				},
+				NeonAddA = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "NeonIn",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "NeonBlurA",
+							Source = "Output",
+						},
+						ApplyMode = Input {
+							Value = FuID { "Screen" },
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 0 } },
+				},
+				NeonAddB = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "NeonAddA",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "NeonBlurB",
+							Source = "Output",
+						},
+						ApplyMode = Input {
+							Value = FuID { "Screen" },
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoBrilloNeon",
+}

@@ -1,0 +1,326 @@
+{
+	Tools = ordered() {
+		AevoTituloGlitch = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "StyledText",
+					Name = "Texto",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Font",
+					Name = "Fuente",
+					ControlGroup = 2,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Style",
+					Name = "Estilo",
+					ControlGroup = 2,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Size",
+					Name = "Tamaño",
+					Default = 0.09,
+					MinScale = 0,
+					MaxScale = 0.3,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Red1Clone",
+					Name = "Color del texto",
+					ControlGroup = 10,
+					Default = 1,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Green1Clone",
+					ControlGroup = 10,
+					Default = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Blue1Clone",
+					ControlGroup = 10,
+					Default = 1,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "GTText",
+					Source = "Center",
+					Name = "Posición",
+					DefaultX = 0.5,
+					DefaultY = 0.5,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "GTMerge",
+					Source = "GTIn",
+					Name = "Entrada (frames)",
+					Default = 14,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "GTMerge",
+					Source = "GTOut",
+					Name = "Salida (frames)",
+					Default = 10,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "GTMerge",
+					Source = "GTFreq",
+					Name = "Glitches sueltos en el medio",
+					Default = 0.08,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "GTGlitch",
+					Source = "NumberIn2",
+					Name = "Separación RGB (px)",
+					Default = 24,
+					MinScale = 0,
+					MaxScale = 80,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "GTGlitch",
+					Source = "NumberIn3",
+					Name = "Desplazamiento de franjas",
+					Default = 0.08,
+					MinScale = 0,
+					MaxScale = 0.3,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "GTGlitch",
+					Source = "NumberIn4",
+					Name = "Cantidad de franjas",
+					Default = 14,
+					MinScale = 2,
+					MaxScale = 60,
+					MinAllowed = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "GTMerge",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				GTText = TextPlus {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+						},
+						StyledText = Input {
+							Value = "AEVO SPECT",
+						},
+						Font = Input {
+							Value = "Open Sans",
+						},
+						Style = Input {
+							Value = "Bold",
+						},
+						Size = Input {
+							Value = 0.09,
+						},
+						VerticalJustificationNew = Input {
+							Value = 3,
+						},
+						HorizontalJustificationNew = Input {
+							Value = 3,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+				GTGlitch = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Intensidad (automático)",
+						},
+						NameforNumber2 = Input {
+							Value = "Separación RGB (px)",
+						},
+						NameforNumber3 = Input {
+							Value = "Desplazamiento",
+						},
+						NameforNumber4 = Input {
+							Value = "Franjas",
+						},
+						ShowNumber5 = Input {
+							Value = 0,
+						},
+						NameforNumber6 = Input {
+							Value = "Franjas rotas",
+						},
+						ShowNumber7 = Input {
+							Value = 0,
+						},
+						NameforNumber8 = Input {
+							Value = "Paso (automático)",
+						},
+						Image1 = Input {
+							SourceOp = "GTText",
+							Source = "Output",
+						},
+						NumberIn1 = Input {
+							Value = 0,
+							Expression = ":local t = time - comp.RenderStart; local e = comp.RenderEnd - time; local a = 0; if GTMerge.GTIn > 0 then a = (1 - math.min(math.max(t / GTMerge.GTIn, 0), 1)) ^ 2 end; local b = 0; if GTMerge.GTOut > 0 then b = (1 - math.min(math.max(e / GTMerge.GTOut, 0), 1)) ^ 2 end; local s = floor(time / 3); local h = (math.sin(s * 12.9898 + 4.1) * 43758.5453) % 1; local c = 0; if h < GTMerge.GTFreq then c = 0.5 end; return math.max(a, b, c)",
+						},
+						NumberIn2 = Input {
+							Value = 24,
+						},
+						NumberIn3 = Input {
+							Value = 0.08,
+						},
+						NumberIn4 = Input {
+							Value = 14,
+						},
+						NumberIn6 = Input {
+							Value = 0.45,
+						},
+						NumberIn8 = Input {
+							Value = 0,
+							Expression = "floor(time / 2)",
+						},
+						Intermediate1 = Input {
+							Value = "floor(y * n4)",
+						},
+						Intermediate2 = Input {
+							Value = "rands(0, 1, i1 * 131 + n8 * 7919 + 17)",
+						},
+						Intermediate3 = Input {
+							Value = "(i2 < n6) * n1",
+						},
+						Intermediate4 = Input {
+							Value = "i3 * rands(-1, 1, i1 * 71 + n8 * 3571 + 29) * n3",
+						},
+						Intermediate5 = Input {
+							Value = "x + i4",
+						},
+						Intermediate6 = Input {
+							Value = "n2 / w * n1 * (1 + 2 * (i3 > 0))",
+						},
+						RedExpression = Input {
+							Value = "getr1b(i5 + i6, y)",
+						},
+						GreenExpression = Input {
+							Value = "getg1b(i5, y)",
+						},
+						BlueExpression = Input {
+							Value = "getb1b(i5 - i6, y)",
+						},
+						AlphaExpression = Input {
+							Value = "max(geta1b(i5 + i6, y), max(geta1b(i5, y), geta1b(i5 - i6, y)))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+				},
+				GTBg = Background {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						TopLeftRed = Input {
+							Value = 0,
+						},
+						TopLeftGreen = Input {
+							Value = 0,
+						},
+						TopLeftBlue = Input {
+							Value = 0,
+						},
+						TopLeftAlpha = Input {
+							Value = 0,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, -70 } },
+				},
+				GTMerge = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "GTBg",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "GTGlitch",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+						Blend = Input {
+							Value = 1,
+							Expression = ":local t = time - comp.RenderStart; local e = comp.RenderEnd - time; local h = (math.sin(floor(time) * 78.233 + 1.7) * 43758.5453) % 1; if GTIn > 0 and t < GTIn and h > t / GTIn then return 0.15 end; if GTOut > 0 and e < GTOut and h > e / GTOut then return 0.15 end; if GTOut > 0 and e <= 0 then return 0 end; return 1",
+						},
+						GTIn = Input {
+							Value = 14,
+						},
+						GTOut = Input {
+							Value = 10,
+						},
+						GTFreq = Input {
+							Value = 0.08,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+					UserControls = ordered() {
+						GTIn = {
+							LINKS_Name = "Entrada (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 14,
+							INP_MinScale = 0,
+							INP_MaxScale = 60,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 10000,
+						},
+						GTOut = {
+							LINKS_Name = "Salida (frames)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 10,
+							INP_MinScale = 0,
+							INP_MaxScale = 60,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 10000,
+						},
+						GTFreq = {
+							LINKS_Name = "Glitches sueltos en el medio",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0.08,
+							INP_MinScale = 0,
+							INP_MaxScale = 0.5,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoTituloGlitch",
+}

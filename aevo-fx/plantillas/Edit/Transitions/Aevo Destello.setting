@@ -1,0 +1,241 @@
+{
+	Tools = ordered() {
+		AevoTransDestello = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "TFlashMix",
+					Source = "Background",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "TFlashMix",
+					Source = "Foreground",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "TFlashMix",
+					Source = "TFAmount",
+					Name = "Intensidad",
+					Default = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "TFlashMix",
+					Source = "TFSharp",
+					Name = "Dureza del destello",
+					Default = 3,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "TFlashMix",
+					Source = "TFGlow",
+					Name = "Sobreexposición",
+					Default = 1.5,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "TFlashMix",
+					Source = "TFBlur",
+					Name = "Desenfoque",
+					Default = 20,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "TFlashColor",
+					Source = "TopLeftRed",
+					Name = "Color del destello",
+					ControlGroup = 1,
+					Default = 1,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "TFlashColor",
+					Source = "TopLeftGreen",
+					ControlGroup = 1,
+					Default = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "TFlashColor",
+					Source = "TopLeftBlue",
+					ControlGroup = 1,
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "TFlashBlur",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				TFlashMix = Dissolve {
+					CtrlWZoom = false,
+					Inputs = {
+						Mix = Input {
+							Value = 0,
+							Expression = "math.min(math.max((TFP - 0.5) / 0.12 + 0.5, 0), 1)",
+						},
+						TFAmount = Input {
+							Value = 1,
+						},
+						TFSharp = Input {
+							Value = 3,
+						},
+						TFBlur = Input {
+							Value = 20,
+						},
+						TFGlow = Input {
+							Value = 1.5,
+						},
+						TFP = Input {
+							Value = 0,
+							Expression = "math.min(math.max((time - comp.RenderStart) / math.max(comp.RenderEnd - comp.RenderStart, 1), 0), 1)",
+						},
+						TFBump = Input {
+							Value = 0,
+							Expression = "math.sin(TFP * math.pi) ^ TFSharp",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 35 } },
+					UserControls = ordered() {
+						TFAmount = {
+							LINKS_Name = "Intensidad",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 1,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						TFSharp = {
+							LINKS_Name = "Dureza del destello",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 3,
+							INP_MinScale = 1,
+							INP_MaxScale = 8,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0.2,
+							INP_MaxAllowed = 50,
+						},
+						TFBlur = {
+							LINKS_Name = "Desenfoque",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 20,
+							INP_MinScale = 0,
+							INP_MaxScale = 100,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 1000,
+						},
+						TFGlow = {
+							LINKS_Name = "Sobreexposición",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 1.5,
+							INP_MinScale = 0,
+							INP_MaxScale = 4,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 0,
+							INP_MaxAllowed = 20,
+						},
+						TFP = {
+							LINKS_Name = "Progreso (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+						TFBump = {
+							LINKS_Name = "Destello (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+				TFlashGain = BrightnessContrast {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "TFlashMix",
+							Source = "Output",
+						},
+						Gain = Input {
+							Value = 1,
+							Expression = "1 + TFlashMix.TFGlow * TFlashMix.TFBump",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 35 } },
+				},
+				TFlashColor = Background {
+					CtrlWZoom = false,
+					Inputs = {
+						Width = Input {
+							Value = 1920,
+						},
+						Height = Input {
+							Value = 1080,
+						},
+						UseFrameFormatSettings = Input {
+							Value = 1,
+						},
+						TopLeftRed = Input {
+							Value = 1,
+						},
+						TopLeftGreen = Input {
+							Value = 1,
+						},
+						TopLeftBlue = Input {
+							Value = 1,
+						},
+						TopLeftAlpha = Input {
+							Value = 1,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 105 } },
+				},
+				TFlashMerge = Merge {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "TFlashGain",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TFlashColor",
+							Source = "Output",
+						},
+						PerformDepthMerge = Input {
+							Value = 0,
+						},
+						Blend = Input {
+							Value = 0,
+							Expression = "TFlashMix.TFAmount * TFlashMix.TFBump",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 35 } },
+				},
+				TFlashBlur = Blur {
+					CtrlWZoom = false,
+					Inputs = {
+						Input = Input {
+							SourceOp = "TFlashMerge",
+							Source = "Output",
+						},
+						Filter = Input {
+							Value = FuID { "Fast Gaussian" },
+						},
+						XBlurSize = Input {
+							Value = 0,
+							Expression = "TFlashMix.TFBlur * TFlashMix.TFBump",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 35 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoTransDestello",
+}

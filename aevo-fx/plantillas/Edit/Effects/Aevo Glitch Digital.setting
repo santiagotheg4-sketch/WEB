@@ -1,0 +1,175 @@
+{
+	Tools = ordered() {
+		AevoGlitchDigital = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "Image1",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn1",
+					Name = "Intensidad",
+					Default = 0.6,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn2",
+					Name = "Separación RGB (px)",
+					Default = 12,
+					MinScale = 0,
+					MaxScale = 60,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn3",
+					Name = "Desplazamiento de franjas",
+					Default = 0.05,
+					MinScale = 0,
+					MaxScale = 0.3,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn4",
+					Name = "Cantidad de franjas",
+					Default = 18,
+					MinScale = 2,
+					MaxScale = 80,
+					MinAllowed = 1,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn6",
+					Name = "Franjas rotas",
+					Default = 0.3,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn5",
+					Name = "Cambia cada (frames)",
+					Default = 2,
+					MinScale = 1,
+					MaxScale = 12,
+					MinAllowed = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "NumberIn7",
+					Name = "Semilla",
+					Default = 0,
+					MinScale = 0,
+					MaxScale = 100,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "GlitchCT",
+					Source = "Blend",
+					Name = "Mezcla",
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "GlitchCT",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				GlitchCT = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Intensidad",
+						},
+						NameforNumber2 = Input {
+							Value = "Separación RGB (px)",
+						},
+						NameforNumber3 = Input {
+							Value = "Desplazamiento",
+						},
+						NameforNumber4 = Input {
+							Value = "Franjas",
+						},
+						NameforNumber5 = Input {
+							Value = "Cambia cada (frames)",
+						},
+						NameforNumber6 = Input {
+							Value = "Franjas rotas",
+						},
+						NameforNumber7 = Input {
+							Value = "Semilla",
+						},
+						NameforNumber8 = Input {
+							Value = "Paso (automático)",
+						},
+						NumberIn1 = Input {
+							Value = 0.6,
+						},
+						NumberIn2 = Input {
+							Value = 12,
+						},
+						NumberIn3 = Input {
+							Value = 0.05,
+						},
+						NumberIn4 = Input {
+							Value = 18,
+						},
+						NumberIn5 = Input {
+							Value = 2,
+						},
+						NumberIn6 = Input {
+							Value = 0.3,
+						},
+						NumberIn7 = Input {
+							Value = 0,
+						},
+						NumberIn8 = Input {
+							Value = 0,
+							Expression = "floor(time / math.max(NumberIn5, 1)) + NumberIn7 * 101",
+						},
+						Intermediate1 = Input {
+							Value = "floor(y * n4)",
+						},
+						Intermediate2 = Input {
+							Value = "rands(0, 1, i1 * 131 + n8 * 7919 + 17)",
+						},
+						Intermediate3 = Input {
+							Value = "(i2 < n6) * n1",
+						},
+						Intermediate4 = Input {
+							Value = "i3 * rands(-1, 1, i1 * 71 + n8 * 3571 + 29) * n3",
+						},
+						Intermediate5 = Input {
+							Value = "x + i4",
+						},
+						Intermediate6 = Input {
+							Value = "n2 / w * n1 * (1 + 2 * (i3 > 0))",
+						},
+						RedExpression = Input {
+							Value = "getr1d(i5 + i6, y)",
+						},
+						GreenExpression = Input {
+							Value = "getg1d(i5, y)",
+						},
+						BlueExpression = Input {
+							Value = "getb1d(i5 - i6, y)",
+						},
+						AlphaExpression = Input {
+							Value = "geta1d(i5, y)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoGlitchDigital",
+}

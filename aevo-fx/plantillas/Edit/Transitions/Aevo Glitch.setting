@@ -1,0 +1,169 @@
+{
+	Tools = ordered() {
+		AevoTransGlitch = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "Image1",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "Image2",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "NumberIn1",
+					Name = "Intensidad",
+					Default = 1,
+					MinScale = 0,
+					MaxScale = 1,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "NumberIn2",
+					Name = "Separación RGB (px)",
+					Default = 30,
+					MinScale = 0,
+					MaxScale = 100,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "NumberIn3",
+					Name = "Desplazamiento de franjas",
+					Default = 0.12,
+					MinScale = 0,
+					MaxScale = 0.5,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "NumberIn4",
+					Name = "Cantidad de franjas",
+					Default = 24,
+					MinScale = 2,
+					MaxScale = 80,
+					MinAllowed = 1,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "NumberIn5",
+					Name = "Cambia cada (frames)",
+					Default = 1,
+					MinScale = 1,
+					MaxScale = 6,
+					MinAllowed = 1,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "TGlitchCT",
+					Source = "NumberIn8",
+					Name = "Semilla",
+					Default = 0,
+					MinScale = 0,
+					MaxScale = 100,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "TGlitchCT",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				TGlitchCT = Custom {
+					CtrlWZoom = false,
+					Inputs = {
+						NumberControls = Input {
+							Value = 1,
+						},
+						NameforNumber1 = Input {
+							Value = "Intensidad",
+						},
+						NameforNumber2 = Input {
+							Value = "Separación RGB (px)",
+						},
+						NameforNumber3 = Input {
+							Value = "Desplazamiento",
+						},
+						NameforNumber4 = Input {
+							Value = "Franjas",
+						},
+						NameforNumber5 = Input {
+							Value = "Cambia cada (frames)",
+						},
+						NameforNumber6 = Input {
+							Value = "Progreso (automático)",
+						},
+						NameforNumber7 = Input {
+							Value = "Paso (automático)",
+						},
+						NameforNumber8 = Input {
+							Value = "Semilla",
+						},
+						NumberIn1 = Input {
+							Value = 1,
+						},
+						NumberIn2 = Input {
+							Value = 30,
+						},
+						NumberIn3 = Input {
+							Value = 0.12,
+						},
+						NumberIn4 = Input {
+							Value = 24,
+						},
+						NumberIn5 = Input {
+							Value = 1,
+						},
+						NumberIn8 = Input {
+							Value = 0,
+						},
+						NumberIn6 = Input {
+							Value = 0,
+							Expression = "math.min(math.max((time - comp.RenderStart) / math.max(comp.RenderEnd - comp.RenderStart, 1), 0), 1)",
+						},
+						NumberIn7 = Input {
+							Value = 0,
+							Expression = "floor(time / math.max(NumberIn5, 1)) + NumberIn8 * 101",
+						},
+						Setup1 = Input {
+							Value = "sin(n6 * 180)",
+						},
+						Intermediate1 = Input {
+							Value = "floor(y * n4)",
+						},
+						Intermediate2 = Input {
+							Value = "rands(0, 1, i1 * 131 + n7 * 7919 + 17)",
+						},
+						Intermediate3 = Input {
+							Value = "n6 > 0.5 + (i2 - 0.5) * 0.6 * n1",
+						},
+						Intermediate4 = Input {
+							Value = "(rands(0, 1, i1 * 71 + n7 * 3571 + 29) < 0.75 * s1) * rands(-1, 1, i1 * 37 + n7 * 997 + 41) * n3 * s1 * n1",
+						},
+						Intermediate5 = Input {
+							Value = "x + i4",
+						},
+						Intermediate6 = Input {
+							Value = "n2 / w * s1 * n1 * (1 + (abs(i4) > 0))",
+						},
+						RedExpression = Input {
+							Value = "if(i3, getr2d(i5 + i6, y), getr1d(i5 + i6, y))",
+						},
+						GreenExpression = Input {
+							Value = "if(i3, getg2d(i5, y), getg1d(i5, y))",
+						},
+						BlueExpression = Input {
+							Value = "if(i3, getb2d(i5 - i6, y), getb1d(i5 - i6, y))",
+						},
+						AlphaExpression = Input {
+							Value = "if(i3, geta2d(i5, y), geta1d(i5, y))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoTransGlitch",
+}

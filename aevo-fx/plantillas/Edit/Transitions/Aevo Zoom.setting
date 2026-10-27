@@ -1,0 +1,173 @@
+{
+	Tools = ordered() {
+		AevoTransZoom = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "TZoomA",
+					Source = "Input",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "TZoomB",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "TZoomMix",
+					Source = "TZAmount",
+					Name = "Cantidad de zoom",
+					Default = 2.5,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "TZoomMix",
+					Source = "TZSpin",
+					Name = "Giro (grados)",
+					Default = 0,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "TZoomA",
+					Source = "Pivot",
+					Name = "Centro del zoom",
+					DefaultX = 0.5,
+					DefaultY = 0.5,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "TZoomA",
+					Source = "MotionBlur",
+					Name = "Desenfoque de movimiento",
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "TZoomMix",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				TZoomA = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Pivot = Input {
+							Value = { 0.5, 0.5 },
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(Pivot.X, Pivot.Y)",
+						},
+						Size = Input {
+							Value = 1,
+							Expression = ":local p = math.min(TZoomMix.TZP * 2, 1); return TZoomMix.TZAmount ^ (p * p * p)",
+						},
+						Angle = Input {
+							Value = 0,
+							Expression = ":local p = math.min(TZoomMix.TZP * 2, 1); return TZoomMix.TZSpin * p * p * p",
+						},
+						Edges = Input {
+							Value = 3,
+						},
+						MotionBlur = Input {
+							Value = 1,
+						},
+						Quality = Input {
+							Value = 8,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+				TZoomB = Transform {
+					CtrlWZoom = false,
+					Inputs = {
+						Pivot = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(TZoomA.Pivot.X, TZoomA.Pivot.Y)",
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(TZoomA.Pivot.X, TZoomA.Pivot.Y)",
+						},
+						Size = Input {
+							Value = 1,
+							Expression = ":local q = math.max(TZoomMix.TZP * 2 - 1, 0); local e = 1 - (1 - q) ^ 3; return TZoomMix.TZAmount ^ (e - 1)",
+						},
+						Angle = Input {
+							Value = 0,
+							Expression = ":local q = math.max(TZoomMix.TZP * 2 - 1, 0); return -TZoomMix.TZSpin * (1 - q) ^ 3",
+						},
+						Edges = Input {
+							Value = 3,
+						},
+						MotionBlur = Input {
+							Value = 1,
+							Expression = "TZoomA.MotionBlur",
+						},
+						Quality = Input {
+							Value = 8,
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 70 } },
+				},
+				TZoomMix = Dissolve {
+					CtrlWZoom = false,
+					Inputs = {
+						Background = Input {
+							SourceOp = "TZoomA",
+							Source = "Output",
+						},
+						Foreground = Input {
+							SourceOp = "TZoomB",
+							Source = "Output",
+						},
+						Mix = Input {
+							Value = 0,
+							Expression = "iif(TZP >= 0.5, 1, 0)",
+						},
+						TZAmount = Input {
+							Value = 2.5,
+						},
+						TZSpin = Input {
+							Value = 0,
+						},
+						TZP = Input {
+							Value = 0,
+							Expression = "math.min(math.max((time - comp.RenderStart) / math.max(comp.RenderEnd - comp.RenderStart, 1), 0), 1)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 35 } },
+					UserControls = ordered() {
+						TZAmount = {
+							LINKS_Name = "Cantidad de zoom",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 2.5,
+							INP_MinScale = 1.2,
+							INP_MaxScale = 6,
+							ICS_ControlPage = "Controls",
+							INP_MinAllowed = 1.01,
+							INP_MaxAllowed = 50,
+						},
+						TZSpin = {
+							LINKS_Name = "Giro (grados)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = -90,
+							INP_MaxScale = 90,
+							ICS_ControlPage = "Controls",
+						},
+						TZP = {
+							LINKS_Name = "Progreso (automático)",
+							LINKID_DataType = "Number",
+							INPID_InputControl = "SliderControl",
+							INP_Default = 0,
+							INP_MinScale = 0,
+							INP_MaxScale = 1,
+							ICS_ControlPage = "Controls",
+						},
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AevoTransZoom",
+}
